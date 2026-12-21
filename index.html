@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Daymark — Calendar</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daymark home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>daymark</span>
+        </a>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span class="sr-only">Search events</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="search-input" type="search" placeholder="Search events" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button class="button button-primary top-add" id="add-event-button" type="button">
+            <span aria-hidden="true">+</span> Add event
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="calendar-panel" aria-labelledby="month-title">
+          <div class="calendar-heading">
+            <div>
+              <p class="eyebrow">YOUR SCHEDULE</p>
+              <h1 id="month-title"></h1>
+              <p class="month-caption" id="month-caption"></p>
+            </div>
+            <div class="calendar-controls" aria-label="Calendar navigation">
+              <button class="icon-button today-button" id="today-button" type="button">Today</button>
+              <span class="control-divider" aria-hidden="true"></span>
+              <button class="icon-button arrow-button" id="previous-month" type="button" aria-label="Previous month">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+              </button>
+              <button class="icon-button arrow-button" id="next-month" type="button" aria-label="Next month">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="calendar-grid" aria-label="Monthly calendar">
+            <div class="weekday">Mon</div>
+            <div class="weekday">Tue</div>
+            <div class="weekday">Wed</div>
+            <div class="weekday">Thu</div>
+            <div class="weekday">Fri</div>
+            <div class="weekday weekend-heading">Sat</div>
+            <div class="weekday weekend-heading">Sun</div>
+            <div class="calendar-days" id="calendar-days"></div>
+          </div>
+          <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+          <div class="calendar-legend" aria-label="Event categories">
+            <span><i class="legend-dot work"></i>Work</span>
+            <span><i class="legend-dot personal"></i>Personal</span>
+            <span><i class="legend-dot health"></i>Health</span>
+            <span><i class="legend-dot other"></i>Other</span>
+          </div>
+        </section>
+
+        <aside class="agenda-panel" aria-labelledby="agenda-title">
+          <div class="agenda-heading">
+            <div>
+              <p class="eyebrow">DAY PLAN</p>
+              <h2 id="agenda-title"></h2>
+            </div>
+            <button class="icon-button add-day-button" id="add-day-event" type="button" aria-label="Add event to selected day">+</button>
+          </div>
+          <p class="agenda-summary" id="agenda-summary"></p>
+          <div class="agenda-list" id="agenda-list"></div>
+          <button class="button button-secondary agenda-add" id="agenda-add-event" type="button">
+            <span aria-hidden="true">+</span> Add an event
+          </button>
+          <div class="agenda-tip">
+            <span class="tip-icon" aria-hidden="true">✦</span>
+            <p>Your plans stay on this device. Select any day to see what’s coming up.</p>
+          </div>
+        </aside>
+      </main>
+      <footer class="footer"><span>Make room for what matters.</span><span id="event-count"></span></footer>
+    </div>
+
+    <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title">
+      <form id="event-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">YOUR CALENDAR</p>
+            <h2 id="dialog-title">Add an event</h2>
+          </div>
+          <button class="icon-button close-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label class="field-label" for="event-title">Event name</label>
+        <input class="text-field" id="event-title" name="title" type="text" maxlength="80" placeholder="e.g. Project check-in" required>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="event-date">Date</label>
+            <input class="text-field" id="event-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="event-category">Category</label>
+            <select class="text-field" id="event-category" name="category">
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="health">Health</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="event-start">Start time <span class="optional">optional</span></label>
+            <input class="text-field" id="event-start" name="start" type="time">
+          </div>
+          <div class="field">
+            <label class="field-label" for="event-end">End time <span class="optional">optional</span></label>
+            <input class="text-field" id="event-end" name="end" type="time">
+          </div>
+        </div>
+        <label class="field-label" for="event-notes">Notes <span class="optional">optional</span></label>
+        <textarea class="text-field notes-field" id="event-notes" name="notes" rows="3" maxlength="500" placeholder="Add a few details"></textarea>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancel-event" type="button">Cancel</button>
+          <button class="button button-primary" id="save-event" type="submit">Save event</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

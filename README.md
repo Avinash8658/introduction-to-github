@@ -1,16 +1,18 @@
-# Introduction to GitHub
+# Daymark
 
-<img src="https://octodex.github.com/images/Professortocat_v2.png" align="right" height="200px" />
+Daymark is a lightweight calendar maintenance app for planning and keeping track of events. It runs in your browser without a build step or account.
 
-Hey Avinash8658!
+## Features
 
-Mona here. I'm done preparing your exercise. Hope you enjoy! 💚
+- Browse a monthly calendar and jump between months or back to today.
+- Add, edit, and delete events with a date, optional times, category, and notes.
+- Select a day to see its agenda.
+- Search event names, notes, and categories.
+- Keep calendar data in browser local storage.
+- Use the responsive layout on desktop and mobile.
 
-Remember, it's self-paced so feel free to take a break! ☕️
+## Run locally
 
-[![](https://img.shields.io/badge/Go%20to%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/Avinash8658/introduction-to-github/issues/1)
+Open `index.html` in a modern browser, or serve this directory with any static file server. No dependencies or build tools are required.
 
----
-
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
-
+Calendar data stays in the browser and is not synced to other devices. Clearing the browser's site data will remove saved events.
